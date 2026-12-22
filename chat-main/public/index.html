@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>知识库问答</title>
+  <link rel="stylesheet" href="/static/styles.css?v=5">
+  <script
+    src="/static/vendor/marked/marked.umd.js"
+    integrity="sha384-N2BlPYJH0HRuJRIZOGNTL/ymqHb++FCViUqW4rdB5/7fH+KvFTqyCvPPQ8X4nElj"
+    defer
+  ></script>
+  <script
+    src="/static/vendor/dompurify/purify.min.js"
+    integrity="sha384-46dPGH1XlTmj7bc50bqLjTdORXs/3EP2QpA/6EWbelYWOY9VGp+87RT61S3Mcslb"
+    defer
+  ></script>
+  <script src="/static/chat-mobile.js?v=1" defer></script>
+  <script src="/static/app.js?v=4" defer></script>
+</head>
+<body>
+  <main id="authGate" class="auth-gate" aria-labelledby="authHeading" aria-busy="true">
+    <div class="auth-content">
+      <div class="auth-indicator" aria-hidden="true"></div>
+      <h1 id="authHeading">知识库问答</h1>
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <h2 id="authStatusTitle">正在验证钉钉身份</h2>
+        <p id="authStatusMessage">正在连接钉钉...</p>
+      </div>
+      <div class="auth-actions">
+        <button id="authRetryButton" class="auth-retry-button" type="button" hidden disabled>重新验证</button>
+        <a class="auth-home-link" href="/">返回门户</a>
+      </div>
+      <noscript><p class="auth-noscript">无法验证：浏览器未启用 JavaScript。</p></noscript>
+    </div>
+  </main>
+
+  <main id="chatApp" class="app-shell" hidden inert>
+    <header class="app-header">
+      <a id="backButton" class="icon-button back-button" href="/" title="返回门户" aria-label="返回门户">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m12 19-7-7 7-7"></path>
+          <path d="M19 12H5"></path>
+        </svg>
+      </a>
+
+      <div class="header-copy">
+        <h1>知识库问答</h1>
+        <div id="serviceStatus" class="service-status is-checking" role="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="serviceStatusText">正在连接服务</span>
+        </div>
+      </div>
+
+      <div class="header-spacer" aria-hidden="true"></div>
+    </header>
+
+    <section id="messageList" class="message-list" role="log" aria-live="polite" aria-relevant="additions"></section>
+
+    <footer class="composer-bar">
+      <form id="chatForm" class="composer" novalidate>
+        <label class="sr-only" for="messageInput">输入你的问题</label>
+        <div class="input-frame">
+          <textarea
+            id="messageInput"
+            name="message"
+            rows="1"
+            maxlength="4000"
+            placeholder="请输入你的问题..."
+            autocomplete="off"
+            enterkeyhint="send"
+            disabled
+          ></textarea>
+        </div>
+        <button id="sendButton" class="send-button" type="submit" title="发送" aria-label="发送" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m5 12 7-7 7 7"></path>
+            <path d="M12 19V5"></path>
+          </svg>
+        </button>
+      </form>
+      <p id="formStatus" class="sr-only" aria-live="assertive"></p>
+    </footer>
+  </main>
+</body>
+</html>

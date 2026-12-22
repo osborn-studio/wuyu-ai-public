@@ -1,0 +1,53 @@
+.portal-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.icon-procurement {
+  -webkit-mask-image: url("/static/vendor/lucide/shopping-cart.svg");
+  mask-image: url("/static/vendor/lucide/shopping-cart.svg");
+}
+
+.icon-reviews {
+  -webkit-mask-image: url("/static/vendor/lucide/message-square-text.svg");
+  mask-image: url("/static/vendor/lucide/message-square-text.svg");
+}
+
+.icon-payroll {
+  -webkit-mask-image: url("/static/vendor/lucide/calculator.svg");
+  mask-image: url("/static/vendor/lucide/calculator.svg");
+}
+
+.icon-spreadsheet {
+  -webkit-mask-image: url("/static/vendor/lucide/file-spreadsheet.svg");
+  mask-image: url("/static/vendor/lucide/file-spreadsheet.svg");
+}
+
+.icon-back {
+  -webkit-mask-image: url("/static/vendor/lucide/arrow-left.svg");
+  mask-image: url("/static/vendor/lucide/arrow-left.svg");
+}
+
+.icon-submit {
+  -webkit-mask-image: url("/static/vendor/lucide/upload.svg");
+  mask-image: url("/static/vendor/lucide/upload.svg");
+}
+
+.icon-close {
+  -webkit-mask-image: url("/static/vendor/lucide/x.svg");
+  mask-image: url("/static/vendor/lucide/x.svg");
+}
+
+.icon-add {
+  -webkit-mask-image: url("/static/vendor/lucide/plus.svg");
+  mask-image: url("/static/vendor/lucide/plus.svg");
+}

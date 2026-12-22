@@ -1,0 +1,36 @@
+/* Shared palette: components use these tokens, while status colors retain their meaning. */
+:root {
+  color-scheme: light;
+  --theme-hue: 140;
+  --theme-saturation: 30%;
+  --theme-soft-saturation: 22%;
+  --canvas: hsl(var(--theme-hue), var(--theme-soft-saturation), 98%);
+  --surface: #fff;
+  --surface-muted: hsl(var(--theme-hue), var(--theme-soft-saturation), 96%);
+  --surface-hover: hsl(var(--theme-hue), var(--theme-soft-saturation), 94%);
+  --accent: hsl(var(--theme-hue), var(--theme-saturation), 34%);
+  --accent-hover: hsl(var(--theme-hue), var(--theme-saturation), 27%);
+  --accent-soft: hsl(var(--theme-hue), var(--theme-soft-saturation), 92%);
+  --accent-soft-hover: hsl(var(--theme-hue), var(--theme-soft-saturation), 88%);
+  --accent-border: hsl(var(--theme-hue), var(--theme-soft-saturation), 66%);
+  --accent-light: hsl(var(--theme-hue), var(--theme-soft-saturation), 78%);
+  --accent-mid: hsl(var(--theme-hue), var(--theme-soft-saturation), 54%);
+  --text: hsl(var(--theme-hue), var(--theme-soft-saturation), 20%);
+  --text-secondary: hsl(var(--theme-hue), var(--theme-soft-saturation), 33%);
+  --muted: hsl(var(--theme-hue), calc(var(--theme-soft-saturation) * .35), 42%);
+  --border: hsl(var(--theme-hue), var(--theme-soft-saturation), 87%);
+  --line-strong: hsl(var(--theme-hue), var(--theme-soft-saturation), 77%);
+  --on-accent: #fff;
+  --on-accent-muted: hsl(var(--theme-hue), var(--theme-soft-saturation), 82%);
+  --green: var(--accent);
+  --deep: var(--accent-hover);
+  --sage: var(--accent-soft);
+  --red: #b84c45;
+  --amber: #9d7535;
+}
+.user-avatar { overflow: hidden; vertical-align: middle; flex: 0 0 auto; }
+.user-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.user-avatar > .avatar-initials { display: grid; place-items: center; width: 100%; height: 100%; font-size: inherit; color: inherit; margin: 0; }
+.profile > .user-avatar { flex: 0 0 auto; }
+.profile .avatar-initials { font-size: inherit; color: inherit; margin: 0; }
+@media (max-width: 760px) { .member-options .user-avatar { display: inline-flex; width: 23px; height: 23px; font-size: 8px; } }

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>香港算薪 · 物语AI</title>
+  <link rel="stylesheet" href="/static/portal/payroll.css?v=20261127-order-confirm">
+  <script src="/static/portal/payroll.js?v=20261210-department-split" defer></script>
+</head>
+<body class="payroll-standalone">
+  <header class="payroll-topbar">
+    <a href="/">物语AI 工作台</a>
+    <span>人事算薪</span>
+  </header>
+  <main id="payrollContent" class="payroll-surface">
+    <div class="heading">
+      <div><h1 id="payrollTitle">香港算薪</h1><p>可计算工资总表，也可直接上传总表拆分门店。 <a href="/api/payroll/help" target="_blank" rel="noopener">操作说明</a></p></div>
+      <a class="return-link" href="/">返回工作台</a>
+      <button class="payroll-close" type="button" aria-label="关闭香港算薪" hidden>×</button>
+    </div>
+    <form class="panel payroll-gate" id="accessRow">
+      <h2>解锁人事算薪</h2><p>请输入算薪密码，验证后自动显示保留期内最近一次计算结果。</p>
+      <label for="accessCode">算薪密码</label>
+      <input type="password" id="accessCode" autocomplete="current-password" required>
+      <button type="submit" id="unlockPayroll" class="primary">解锁算薪</button>
+    </form>
+    <p role="status" aria-live="polite" id="payrollStatus"></p>
+    <div id="payrollWorkspace" hidden>
+    <div class="payroll-toolbar">
+      <p class="field-hint" id="payrollRetention">结果生成后保留 7 天，到期自动清理。</p>
+      <button type="button" class="secondary" id="clearPayroll">全部清除数据</button>
+    </div>
+    <details class="panel" id="payrollTemplate">
+      <summary>维护薪酬公式</summary>
+      <p class="field-hint" id="payrollTemplateStatus" role="status"></p>
+      <form id="payrollTemplateForm">
+        <p class="field-hint">沿用下方所选工资期。下载模板后，在 Excel 编辑第 3 行的现有薪酬公式。上传成功后，用于本期及后续未单独维护公式的工资期。</p>
+        <div class="file-field">
+          <label for="payrollTemplateFile">上传公式模板（.xlsx 或 .xlsm）</label>
+          <input type="file" id="payrollTemplateFile" name="template" accept=".xlsx,.xlsm" required>
+        </div>
+        <div class="actions">
+          <button type="button" class="secondary" id="payrollTemplateDownload">下载公式模板</button>
+          <button type="submit" class="primary" id="payrollTemplateUpload">上传并覆盖公式</button>
+        </div>
+      </form>
+    </details>
+    <form class="panel" id="payrollForm">
+      <div class="section-head"><h2>本期资料</h2><span>花名册必填。总经理室／办公室的全职员工可不上传考勤，其他员工请提供门店或个人考勤</span></div>
+      <label class="payroll-period">工资期 <input type="month" name="period" required></label>
+      <div class="input-grid">
+        <div class="file-field">
+          <label for="payrollRoster">花名册</label>
+          <input type="file" id="payrollRoster" name="roster" accept=".xls,.xlsx,.xlsm" multiple aria-describedby="rosterHint">
+          <small id="rosterHint">员工编号、姓名、部门、入职日期、用工类型和工资标准。同一工作簿可附平均日薪和住房补发。</small>
+        </div>
+        <div class="file-field">
+          <label for="payrollAttendance">门店考勤</label>
+          <input type="file" id="payrollAttendance" name="attendance" accept=".xls,.xlsx,.xlsm" multiple aria-describedby="attendanceHint">
+          <small id="attendanceHint">上传门店汇总的当月考勤表。可一次多选，也可分批追加。</small>
+        </div>
+        <div class="file-field">
+          <label for="payrollPersonalAttendance">个人考勤与已结算资料</label>
+          <input type="file" id="payrollPersonalAttendance" name="personal_attendance" accept=".xls,.xlsx,.xlsm" multiple aria-describedby="personalAttendanceHint">
+          <small id="personalAttendanceHint">可上传单人或多人的考勤表，包括离职员工考勤。系统按姓名与花名册匹配，同一张表不限制员工人数，支持旧版 .xls。已发薪记录可一并上传；扣减以表内明确的已付金额为准。</small>
+        </div>
+        <div class="file-field">
+          <label for="payrollSupplements">单独的薪资补充表</label><span class="optional">选填</span>
+          <input type="file" id="payrollSupplements" name="supplements" accept=".xls,.xlsx,.xlsm" multiple aria-describedby="supplementHint">
+          <small id="supplementHint">单独提供的 LTPT 平均日薪或住房补发。花名册已包含同一数据时，上传一次即可。</small>
+        </div>
+        <div class="file-field" hidden>
+          <label for="payrollSettlements">已结算薪资台账</label><span class="optional">有记录时上传</span>
+          <input type="file" id="payrollSettlements" name="settlements" accept=".xls,.xlsx,.xlsm" multiple aria-describedby="settlementHint">
+          <small id="settlementHint">至少包含姓名或工号、工资期、支付日期和已付金额。只在台账出现的人员还需成本部门、工资总额、应付净薪和双方 MPF。</small>
+        </div>
+      </div>
+      <p class="field-hint">资料不完整或姓名无法匹配的员工，暂不计入本次工资表；其他员工继续计算。完成后请查看未计入人员名单，补齐资料后重新上传计算。</p>
+      <p class="field-hint" id="payrollModelStatus" hidden></p>
+      <div class="actions">
+        <button type="submit" class="primary">计算并生成总表</button>
+      </div>
+    </form>
+    <section class="panel" id="payrollConfirmation" aria-labelledby="departmentSplitTitle">
+      <h2 id="departmentSplitTitle">上传总表并拆分门店</h2>
+      <form id="confirmPayrollForm">
+        <div class="file-field">
+          <label for="confirmedMaster">选择工资总表（.xlsx 或 .xlsm）</label>
+          <input type="file" id="confirmedMaster" name="master" accept=".xlsx,.xlsm" required aria-describedby="departmentSplitHint">
+        </div>
+        <p class="field-hint" id="departmentSplitHint">上传已核对的总表，沿用原文件的工作表、格式、公式和内容，按部门保留本店人员。支持外部链接和辅助页，工资单可下拉选择本店员工。</p>
+        <div class="actions">
+          <button type="submit" class="primary" id="splitPayroll">拆分门店文件</button>
+        </div>
+      </form>
+    </section>
+    <section class="panel" id="payrollResult" hidden aria-labelledby="resultTitle">
+      <div class="section-head">
+        <div><h2 id="resultTitle" tabindex="-1">工资计算结果</h2><p id="resultMeta"></p></div>
+        <button type="button" class="download" id="downloadPayroll" hidden>下载全部文件 ZIP</button>
+      </div>
+      <div class="metrics" id="metrics" hidden></div>
+      <section class="payroll-evidence" id="payrollDelivery">
+        <h3>下载工资文件</h3><p id="deliveryStage"></p>
+        <ul class="payroll-history-list" id="payrollFileList"></ul>
+      </section>
+      <section class="payroll-alert" id="payrollAttention" role="alert" hidden><h3 id="payrollAttentionTitle">未计入本次工资表的员工及发薪前待办</h3><p id="attentionSummary"></p><ul id="attentionItems"></ul></section>
+      <section class="payroll-evidence" id="settlementSection" hidden>
+        <h3>结算与付款核对</h3>
+        <p>已确认支付用于月末待发去重。工资总额和雇主 MPF 仍计入成本。</p>
+        <div class="table-wrap" tabindex="0">
+          <table><thead><tr><th scope="col">员工及部门</th><th scope="col">处理方式</th><th scope="col">工资总额</th><th scope="col">应付净薪</th><th scope="col">已确认支付</th><th scope="col">扣已确认后待发</th><th scope="col">工资成本</th><th scope="col">付款记录</th></tr></thead>
+            <tbody id="settlementRows"></tbody></table>
+        </div>
+      </section>
+    </section>
+    </div>
+  </main>
+</body>
+</html>

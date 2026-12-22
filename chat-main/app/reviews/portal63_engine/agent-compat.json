@@ -1,0 +1,57 @@
+{
+  "agent-v1": [
+    {
+      "judge.py": "bfd0e7c430319df54dbdaf18392d720e22de4358d2770696221bc0f9555ae69c",
+      "metrics.py": "cc3a250532cf2c09ee0a85f0f6ec903d0cbaa0b6b27aac66e4853180d0598a78",
+      "review_agent/__init__.py": "238eceb482dda36467b254d16326ed54a27824e9495c1f7243fa9e437c6244d7",
+      "review_agent/protocol.py": "2a1a4c3938f8b6debcb3ebfce5da51575cefbc9d32be6851542a523734025ae9",
+      "review_agent/runner.py": "3d66dd2f555b16e0107536e7ed0fd6abdd18f0976c302d8e63693e29d89f0803",
+      "review_agent/transport.py": "184617d3d79dfbeed2f73c9d6d12ad692bddc77f3b7b82d1d0acb8e7888950fa",
+      "topics.py": "148d33d71fcd509331bfe2991574cc296840079a56074d56111fc74ba07fe051",
+      "worker.py": "20cb1eddc807cf1582e275bd16ec4fd6fb415e02b6d4fc9bd9d52b42433729fd"
+    }
+  ],
+  "agent-v2": [
+    {
+      "judge.py": "bfd0e7c430319df54dbdaf18392d720e22de4358d2770696221bc0f9555ae69c",
+      "metrics.py": "cc3a250532cf2c09ee0a85f0f6ec903d0cbaa0b6b27aac66e4853180d0598a78",
+      "review_agent/__init__.py": "238eceb482dda36467b254d16326ed54a27824e9495c1f7243fa9e437c6244d7",
+      "review_agent/protocol.py": "29b72db42f5661ff5613e9dde05054cf86d31e82b743db367d837f0697f38e9a",
+      "review_agent/runner.py": "6677ad671d1c2558baff5a02e93cbaf26b58209cb4ca7d45243df66f4c1f8d69",
+      "review_agent/transport.py": "184617d3d79dfbeed2f73c9d6d12ad692bddc77f3b7b82d1d0acb8e7888950fa",
+      "topics.py": "148d33d71fcd509331bfe2991574cc296840079a56074d56111fc74ba07fe051",
+      "worker.py": "7d0e207dfc13057575cb888713f5705a7c1c020961e0c127c9ed9bb313c01517"
+    }
+  ],
+  "current": {
+    "judge.py": "ecb30c7f1d16bbdcc559dded62b74b2a74f92c1ba64d1258ae5c85780e62639a",
+    "metrics.py": "652c422279cc7379ab1bbb0833256d7d814af376aa57345e5c1994809b75e5e4",
+    "review_agent/__init__.py": "238eceb482dda36467b254d16326ed54a27824e9495c1f7243fa9e437c6244d7",
+    "review_agent/protocol.py": "29b72db42f5661ff5613e9dde05054cf86d31e82b743db367d837f0697f38e9a",
+    "review_agent/runner.py": "86cc3bb591a3c258d504cd16eb12f05232e372ed4d34e6ef6d488d276560864f",
+    "review_agent/stores.py": "9faf91459c416c73938aebf2495b773c45afe3d1af733ae64c4f7557030593be",
+    "review_agent/transport.py": "184617d3d79dfbeed2f73c9d6d12ad692bddc77f3b7b82d1d0acb8e7888950fa",
+    "topics.py": "8a2b97e9186bd3d99895d4ccc83cab3a5939436f9c67006f670ed9d43e0fdb4a",
+    "worker.py": "4c6237a6ddad559f8e1bb95fd3ba1530796b5188b287578d4a399075ad564f0b"
+  },
+  "legacy": [
+    {
+      "judge.py": "bfd0e7c430319df54dbdaf18392d720e22de4358d2770696221bc0f9555ae69c",
+      "metrics.py": "cc3a250532cf2c09ee0a85f0f6ec903d0cbaa0b6b27aac66e4853180d0598a78",
+      "topics.py": "148d33d71fcd509331bfe2991574cc296840079a56074d56111fc74ba07fe051",
+      "worker.py": "20cb1eddc807cf1582e275bd16ec4fd6fb415e02b6d4fc9bd9d52b42433729fd"
+    },
+    {
+      "judge.py": "bfd0e7c430319df54dbdaf18392d720e22de4358d2770696221bc0f9555ae69c",
+      "metrics.py": "cc3a250532cf2c09ee0a85f0f6ec903d0cbaa0b6b27aac66e4853180d0598a78",
+      "topics.py": "148d33d71fcd509331bfe2991574cc296840079a56074d56111fc74ba07fe051",
+      "worker.py": "906003f763be3e41703bb78da49fc31ecd9031627b17af579653d97b6128d79f"
+    },
+    {
+      "judge.py": "bfd0e7c430319df54dbdaf18392d720e22de4358d2770696221bc0f9555ae69c",
+      "metrics.py": "cc3a250532cf2c09ee0a85f0f6ec903d0cbaa0b6b27aac66e4853180d0598a78",
+      "topics.py": "148d33d71fcd509331bfe2991574cc296840079a56074d56111fc74ba07fe051",
+      "worker.py": "f26783600b04f19e162e76846289ec16e976d75767e1932b7125e6e52770db46"
+    }
+  ]
+}

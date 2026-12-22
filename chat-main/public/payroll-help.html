@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>香港算薪操作说明</title>
+  <link rel="stylesheet" href="/static/portal/payroll.css?v=20261127-order-confirm">
+  <link rel="stylesheet" href="/static/portal/payroll-help.css?v=20261202">
+</head>
+<body class="payroll-standalone">
+  <main class="payroll-surface payroll-help">
+    <header class="help-heading">
+      <h1>香港算薪操作说明</h1>
+      <p>生成或准备工资总表 → 在 Excel 核对并保存 → 上传总表并拆分门店</p>
+      <p class="help-links"><a href="/payroll">返回算薪</a><a href="#operation-video">观看操作视频</a></p>
+    </header>
+
+    <ol class="help-steps">
+      <li>
+        <h2>解锁并确认工资期</h2>
+        <p>输入算薪密码，点击“解锁算薪”。工资期默认上一个月，可按本次算薪月份调整。系统沿用 10 月的统一工资模板，并自动更新月份、日期和考勤天数，无需另外上传工资模板。</p>
+      </li>
+      <li>
+        <h2>上传“本期资料”</h2>
+        <p>上传花名册，以及门店考勤或个人考勤，考勤至少提供一类。门店文件可多选，也可分批追加。单独提供的平均日薪、住房补发填在“单独的薪资补充表”；花名册已包含的资料无需重复上传。</p>
+        <p>个人考勤和已发薪记录统一放在“个人考勤与已结算资料”。付款记录需写明姓名或工号、工资期、支付日期及已付金额；系统按明确的已付金额核对待发工资。</p>
+      </li>
+      <li>
+        <h2>计算并下载人事总表</h2>
+        <p>点击“计算并生成总表”，完成后在本期资料下方查看结果并下载文件。先核对页面“发薪前需要注意”和表格中的高亮标注。首次计算生成供人事核对的总表，完成核对后可用「上传总表并拆分门店」。</p>
+      </li>
+      <li>
+        <h2>在 Excel 中核对、调整薪资</h2>
+        <p>打开下载的总表，核对工资并补充雇主供款。按实际资料调整员工和成本部门，在 Excel 完成计算并保存为 <strong>.xlsx</strong> 或 <strong>.xlsm</strong> 文件。</p>
+        <p>薪酬工作表中，<strong>BJ</strong> 为雇主 MPF、<strong>BK</strong> 为员工 MPF，可直接填写确认金额。确认历史供款无需补缴时，将 <strong>CP“历史MPF核对状态”</strong> 改为“已核对”。需要补充历史工资时，在 <strong>BU/BV</strong> 填写金额，在 <strong>CQ/CR</strong> 填写对应月份。</p>
+      </li>
+      <li>
+        <h2>上传总表并拆分门店</h2>
+        <p>进入算薪页的「上传总表并拆分门店」，选择已核对的 Excel 总表。每份门店文件沿用上传总表的工作表、格式、公式、图片和打印设置，并保留原文件类型。薪酬、主档、考勤、审批区及辅助页按本店人员筛选，工资单可下拉选人。薪酬金额和备注保留 Excel 已保存的结果，汇总与工资单同步更新。带外部链接和辅助页的文件可直接上传。</p>
+        <p>缺少部门的明细归入「待分配」文件。缺少有效的已保存金额时，页面列出待核事项，门店文件保留原单元格及公式。</p>
+      </li>
+      <li>
+        <h2>下载并留存结果</h2>
+        <p>可逐个下载文件，也可点击“下载全部文件 ZIP”。回传原件可单独下载，内容原样保留。</p>
+        <p>计算结果保留 <strong>7 天</strong>；原件及门店文件从本次拆分完成起保留 7 天。页面会标明自动清理时间（北京时间），到期前重新打开并解锁，即可查看最近一次保存的结果。</p>
+        <p>需要提前清理时，点击“全部清除数据”，并在弹窗中再次确认。页面已选资料和全部保存结果会一并清除，请先下载留存所需文件。</p>
+      </li>
+    </ol>
+
+    <section class="help-video" id="operation-video" aria-labelledby="video-title">
+      <h2 id="video-title">操作演示视频</h2>
+      <p id="video-description">按实际流程演示，配有普通话讲解。可暂停、拖动进度或全屏查看。</p>
+      <video controls playsinline preload="metadata"
+             poster="/static/payroll-media/payroll-demo-20261202.jpg"
+             aria-label="香港算薪完整操作演示" aria-describedby="video-description">
+        <source src="/static/payroll-media/payroll-demo-20261202.mp4" type="video/mp4">
+        您的浏览器暂不支持页面内播放，请使用下方链接打开或下载视频。
+      </video>
+      <p class="help-links">
+        <a href="/static/payroll-media/payroll-demo-20261202.mp4" target="_blank" rel="noopener">单独打开视频</a>
+        <a href="/static/payroll-media/payroll-demo-20261202.mp4" download="算薪演示.mp4">下载操作视频</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

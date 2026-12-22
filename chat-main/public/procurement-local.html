@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>物语采购 · 采购对账</title>
+<link rel="stylesheet" href="/static/portal/icons.css">
+<link rel="stylesheet" href="/static/portal/upload.css?v=20261120-server-sync">
+<link rel="stylesheet" href="/static/portal/procurement-local.css">
+<script src="/static/portal/mobile.js?v=20261120-required-region" defer></script>
+<script src="/static/portal/procurement-local.js?v=20261028-workflow" defer></script>
+</head><body class="desktop-portal"><div class="page">
+<header class="local-header"><img class="local-logo" src="/static/portal/images/logo-black-horizontal.png" alt="示例甲店"><span class="local-mode">采购对账管理</span></header>
+<main><p><a href="/static/reviews-analysis.html">点评完整十三表分析 →</a>　<a href="/reviews/stars">星级历史 / 门店维护 →</a></p><h1>采购对账工作台</h1><p class="lead">提交表格计算差异，下载对账表格逐店核查，确认无误后创建并推送门店待办。</p>
+<div class="workspace"><section><h2>开始一批对账</h2><p>提交并计算 → 查看差异提醒 → 下载逐店核查 → 确认创建并推送 → 查看创建结果。</p>
+<p class="hint">手动选择文件时，请依次添加：供应商甲送货、供应商乙送货、系统应付。点“采购对账”后可切换至门店维护。</p>
+<div class="actions"><button class="local-button local-primary" id="openProcurement" data-upload="procurement" type="button" aria-haspopup="dialog" aria-controls="uploadModal" aria-expanded="false">采购对账 / 门店维护</button><button class="local-button" id="loadSample" type="button">载入附带样例</button></div></section>
+<section><h2>样例文件</h2><p>期间：2026-08-17 至 2026-08-23</p><div class="sample-links"><a href="/local/samples/shimei">供应商甲送货明细.xlsx</a><a href="/local/samples/songhesheng">供应商乙送货明细.xlsx</a><a href="/local/samples/payable">系统应付明细.xlsx</a></div><p class="hint">可下载历史对账文件作为参考。</p></section></div>
+<section><div class="history-head"><h2>对账批次</h2><button class="local-button" id="refreshLocal" type="button">刷新状态</button></div><p class="local-notice" id="localNotice" role="status" aria-live="polite"></p><div class="table-scroll"><table class="local-table"><thead><tr><th>对账期间 / 批次</th><th>当前状态</th><th>文件与操作</th></tr></thead><tbody id="localBatches"><tr><td colspan="3">正在读取对账记录…</td></tr></tbody></table></div></section>
+</main></div>  <div class="modal" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <h2 id="uploadTitle">提交文件</h2>
+        <button class="close-btn" id="closeUpload" type="button" aria-label="关闭" title="关闭">
+          <span class="portal-icon icon-close" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="modal-tip">提交表格后计算差异并提醒；请下载表格逐店核查，确认无误后点击“创建并推送待办”。</p>
+      <div class="procurement-tabs" data-procurement-tabs hidden role="tablist" aria-label="采购对账功能">
+        <button class="procurement-tab is-active" type="button" data-procurement-tab="upload" role="tab" aria-selected="true">对账上传</button>
+        <button class="procurement-tab" type="button" data-procurement-tab="stores" role="tab" aria-selected="false">新增门店维护</button>
+      </div>
+      <div data-procurement-upload-panel>
+      <div data-procurement-fields hidden>
+        <label>起始日期<input data-procurement-start type="date" required /></label>
+        <label>结束日期<input data-procurement-end type="date" required /></label>
+      </div>
+      <label class="file-picker">
+        <input id="fileInput" type="file" multiple accept=".xlsx,.xls" aria-label="选择多个文件" aria-describedby="fileHint" />
+        <strong><span class="portal-icon icon-add" aria-hidden="true"></span>选择多个文件</strong>
+        <span id="fileHint">支持 Excel (.xlsx / .xls)</span>
+      </label>
+      <ul class="file-list" id="fileList" aria-live="polite"></ul>
+      <div data-procurement-audit hidden>
+        <span data-procurement-status role="status" aria-live="polite">正在计算采购差异...</span>
+        <section class="procurement-owner-report" data-procurement-owner-report hidden aria-label="采购负责人对账提醒">
+          <h3>计算结果与差异提醒</h3>
+          <div class="procurement-owner-counts" data-procurement-owner-counts></div>
+          <div data-procurement-owner-issues></div>
+        </section>
+        <div class="procurement-review-step">
+          <h3>下载表格并逐店核查</h3>
+          <div class="audit-actions">
+            <a data-procurement-preview target="_blank" rel="noreferrer" hidden>预览对账表格</a>
+            <a data-procurement-summary rel="noreferrer" download>下载对账表格</a>
+            <a data-procurement-receipts rel="noreferrer" download hidden>下载回执明细</a>
+          </div>
+          <p class="procurement-review-hint" data-procurement-review-hint hidden></p>
+          <button data-procurement-approve type="button" disabled>确认无误，创建并推送待办</button>
+        </div>
+        <span data-procurement-push aria-live="polite"></span>
+      </div>
+      <button class="send-btn" id="sendFiles" type="button" disabled>提交表格并计算差异</button>
+      </div>
+      <section class="store-maintenance" data-procurement-maintenance hidden aria-label="新增门店维护">
+        <form class="store-form" data-store-form>
+          <input type="hidden" data-store-id />
+          <label>门店名称（必填）<input data-store-name required maxlength="120" placeholder="例如：示例甲店（示范门店）" /></label>
+          <label>对账表门店名（与上传表一致，可为空）<input data-store-reconciliation-name maxlength="120" placeholder="例如：示例甲店-佛山万象天地" /></label>
+          <label>所属区域（必填）<select data-store-region required><option value="">请选择区域</option></select></label>
+          <label>钉钉 UserId<input data-store-user-id required maxlength="128" placeholder="用于创建待办" /></label>
+          <label>钉钉手机号（可选）<input data-store-mobile inputmode="tel" maxlength="32" /></label>
+          <div class="store-form-actions"><button class="send-btn" type="submit" data-store-save>新增门店</button><button class="store-cancel" type="button" data-store-cancel hidden>取消编辑</button></div>
+        </form>
+        <div class="store-maintenance-toolbar"><input data-store-search type="search" placeholder="搜索门店或 UserId" /><label><input data-store-show-inactive type="checkbox" />显示已停用</label></div>
+        <div class="store-list" data-store-list aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body></html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Excel 文件提交</title>
+  <link rel="stylesheet" href="/static/portal/icons.css?v=1">
+  <link rel="stylesheet" href="/static/portal/excel.css?v=1">
+  <script src="/static/portal/excel.js?v=1" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-button" href="/" aria-label="返回门户" title="返回门户">
+        <span class="portal-icon icon-back" aria-hidden="true"></span>
+      </a>
+      <img class="brand-logo" src="/static/portal/images/logo-black-horizontal.png" alt="示例甲店" width="816" height="341">
+    </div>
+  </header>
+
+  <main class="workspace">
+    <h1>Excel 文件提交</h1>
+    <form id="excelForm" novalidate>
+      <label class="field-label" for="excelFile">Excel 文件</label>
+      <label class="file-picker" for="excelFile">
+        <span class="file-icon" aria-hidden="true">
+          <span class="portal-icon icon-spreadsheet"></span>
+        </span>
+        <span class="file-copy">
+          <strong id="fileName">选择 Excel 文件</strong>
+          <span id="fileHint">.xls / .xlsx</span>
+        </span>
+        <input id="excelFile" name="file" type="file" accept=".xls,.xlsx" aria-label="选择 Excel 文件" aria-describedby="fileHint">
+      </label>
+      <p id="submitStatus" class="submit-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="form-actions">
+        <button id="submitButton" class="submit-button" type="submit">
+          <span class="portal-icon icon-submit" aria-hidden="true"></span>
+          <span>提交</span>
+        </button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+.payroll-help { max-width:1108px; padding-bottom:48px; }
+.payroll-help .help-heading { margin-bottom:28px; }
+.payroll-help .help-heading > p:first-of-type { color:var(--payroll-muted); margin-top:10px; }
+.payroll-help .help-links { display:flex; gap:12px 24px; flex-wrap:wrap; margin-top:14px; }
+.payroll-help .help-steps { padding-left:25px; margin:0; }
+.payroll-help .help-steps > li { padding:0 0 22px 8px; }
+.payroll-help .help-steps > li::marker { color:var(--payroll-accent); font-weight:700; }
+.payroll-help .help-steps p { line-height:1.8; margin-top:8px; }
+.payroll-help .help-steps strong { font-weight:650; }
+.payroll-help .help-video { border-top:1px solid var(--payroll-line); margin-top:8px; padding-top:24px; scroll-margin-top:24px; }
+.payroll-help .help-video > p { color:var(--payroll-muted); margin-top:10px; }
+.payroll-help video { display:block; width:100%; height:auto; max-height:75vh; object-fit:contain; background:#201912; border-radius:10px; margin-top:18px; }
+@media (max-width:670px) {
+  .payroll-help { padding:20px 18px 32px; }
+  .payroll-help h1 { font-size:26px; }
+  .payroll-help .help-steps { padding-left:22px; }
+  .payroll-help .help-steps > li { padding-left:4px; }
+  .payroll-help .help-links { gap:12px 20px; }
+  .payroll-help video { border-radius:6px; }
+}

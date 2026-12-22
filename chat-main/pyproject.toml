@@ -1,0 +1,18 @@
+[project]
+name = "dingtalk-role-export"
+version = "0.1.0"
+description = "Generate a reviewed DingTalk role assignment plan without write API calls."
+requires-python = ">=3.10"
+dependencies = [
+  "httpx>=0.27,<1.0",
+  "openpyxl>=3.1,<4.0",
+  "python-dotenv>=1.0,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0,<9.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #242322; background: #f5f6f7; font: 15px/1.6 "Microsoft YaHei", sans-serif; }
+.page { max-width: 1180px; margin: auto; padding: 28px; }
+.local-header { display: flex; gap: 24px; align-items: center; justify-content: space-between; padding-bottom: 24px; border-bottom: 1px solid #ddd; }
+.local-logo { width: 160px; height: auto; }
+.local-mode { color: #7b421e; background: #fff0db; padding: 6px 12px; border-radius: 6px; }
+h1 { font-size: 32px; margin: 30px 0 8px; }
+h2 { font-size: 20px; margin: 0 0 14px; }
+.lead { margin: 0 0 24px; color: #595959; max-width: 800px; }
+.workspace { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; margin-bottom: 30px; }
+.workspace section { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 24px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.local-button { padding: 10px 18px; border: 1px solid #333; background: #fff; border-radius: 6px; cursor: pointer; font: inherit; color: #242322; }
+.local-primary { background: #242322; color: #fff; }
+.local-button:disabled { opacity: .5; cursor: wait; }
+a { color: #92512f; text-underline-offset: 3px; }
+.sample-links { display: flex; flex-direction: column; gap: 5px; }
+.hint { color: #666; font-size: 13px; }
+.history-head { display: flex; align-items: center; justify-content: space-between; }
+.table-scroll { overflow-x: auto; border: 1px solid #ddd; background: #fff; border-radius: 8px; }
+.local-table { border-collapse: collapse; width: 100%; min-width: 680px; }
+.local-table th,.local-table td { padding: 14px; text-align: left; border-bottom: 1px solid #eee; vertical-align: top; }
+.local-table th { background: #f0f1f2; font-weight: 600; }
+.local-table td a,.local-table td button { display: inline-block; margin: 0 8px 5px 0; }
+.local-error { color: #a42c27; max-width: 380px; font-size: 13px; }
+.batch-id { font-family: monospace; font-size: 11px; color: #777; }
+.local-notice { min-height: 24px; color: #92512f; }
+.mini { border: 0; background: transparent; color: #92512f; font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+button:focus-visible,a:focus-visible { outline: 3px solid #d99b51; outline-offset: 3px; }
+@media(max-width: 720px) { .page { padding: 18px; } .workspace { grid-template-columns: 1fr; } h1 { font-size: 26px; } .local-header { gap: 10px; } .local-logo { width: 125px; } }

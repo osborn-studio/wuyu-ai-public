@@ -1,0 +1,10 @@
+.login-form h2 { margin-bottom: 24px; }
+.login-form .role-selector { margin-bottom: 10px; }
+.login-identity { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; padding: 14px 16px; text-align: left; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 8px; transition: background .15s, border-color .15s; }
+.login-identity:hover { background: var(--accent-soft-hover); border-color: var(--accent); }
+.login-identity:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.login-identity-copy { flex: 1; min-width: 0; }
+.login-identity-copy strong { display: block; color: var(--text); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.login-identity-copy > span { display: block; margin-top: 5px; color: var(--text-secondary); font-size: 11px; line-height: 1.6; }
+.login-form .role-selector > button:disabled { background: var(--surface-muted); opacity: .55; }
+@media (max-width: 360px) { .login-form .role-selector > button { padding: 17px 12px; } }

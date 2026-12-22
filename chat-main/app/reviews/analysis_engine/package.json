@@ -1,0 +1,7 @@
+{
+  "name": "wuyu-review-workbook-engine",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": { "jszip": "3.10.1" }
+}

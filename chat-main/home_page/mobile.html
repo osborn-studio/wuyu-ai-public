@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#eef4ff" />
+  <title>物语AI 门户</title>
+  <link rel="stylesheet" href="/static/portal/icons.css?v=2" />
+  <link rel="stylesheet" href="/static/portal/mobile.css?v=3" />
+  <link rel="stylesheet" href="/static/portal/upload.css?v=20261120-server-sync" />
+  <script src="/static/portal/mobile.js?v=20261120-required-region" defer></script>
+  <link rel="stylesheet" href="/static/portal/reviews.css?v=20261119-5" />
+  <script src="/static/portal/reviews-limited.js?v=20261203-group-recovery" defer></script>
+  <link rel="stylesheet" href="/static/portal/reviews-63.css?v=12" />
+  <script src="/static/portal/reviews-63.js?v=16" defer></script>
+  <script src="/static/portal/reviews.js?v=20261221-stars" defer></script>
+  <link rel="stylesheet" href="/static/portal/payroll.css?v=20261125" />
+  <script src="/static/portal/payroll.js?v=20261125-confirm" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M8 16.5 4.5 20 4 14.5A8 8 0 1 1 8 16.5Z" />
+          <path d="M8.5 9.5h7M8.5 13h4" />
+        </svg>
+      </div>
+      <h1>物语AI 门户</h1>
+      <p>统一入口，快速访问企业智能应用能力</p>
+    </header>
+
+    <section aria-labelledby="app-title">
+      <div class="section-title">
+        <span id="app-title">智能应用</span>
+        <span>4 个服务</span>
+      </div>
+
+      <div class="cards">
+        <a class="card" id="openChat" href="/chat">
+          <div class="card-top">
+            <div class="icon green" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5A2.5 2.5 0 0 1 20 22V5.5Z"/></svg>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+          <div>
+            <h2>知识库问答</h2>
+            <p>基于企业知识库进行智能问答，快速查询制度、流程、业务资料。</p>
+            <div class="enter">进入应用 →</div>
+          </div>
+        </a>
+
+        <button class="card" id="openProcurement" type="button" data-upload="procurement" aria-haspopup="dialog" aria-controls="uploadModal" aria-expanded="false">
+          <div class="card-top">
+            <div class="icon teal" aria-hidden="true">
+              <span class="portal-icon icon-procurement"></span>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+          <div>
+            <h2>采购对账</h2>
+            <p>采购订单、供应商账单与结算资料。</p>
+            <div class="enter">进入应用 →</div>
+          </div>
+        </button>
+
+        <button class="card" id="openReviews" data-review-mode="modal" type="button" data-upload="reviews" aria-haspopup="dialog" aria-controls="uploadModal" aria-expanded="false">
+          <div class="card-top">
+            <div class="icon amber" aria-hidden="true">
+              <span class="portal-icon icon-reviews"></span>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+          <div>
+            <h2>点评分析</h2>
+            <p>大主题概览、细分反馈与差评复核。</p>
+            <div class="enter">进入应用 →</div>
+          </div>
+        </button>
+
+        <a class="card" id="openPayroll" href="/payroll" aria-haspopup="dialog" aria-controls="payrollDialog">
+          <div class="card-top">
+            <div class="icon rose" aria-hidden="true">
+              <span class="portal-icon icon-payroll"></span>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+          <div>
+            <h2>人事算薪</h2>
+            <p>考勤算薪、总表预览，确认后拆分门店。</p>
+            <div class="enter">进入应用 →</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">AI WORKBENCH</footer>
+  </main>
+
+  <div class="modal" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <h2 id="uploadTitle">提交文件</h2>
+        <button class="close-btn" id="closeUpload" type="button" aria-label="关闭" title="关闭">
+          <span class="portal-icon icon-close" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="modal-tip">提交表格后计算差异并提醒；请下载表格逐店核查，确认无误后点击“创建并推送待办”。</p>
+      <div class="procurement-tabs" data-procurement-tabs hidden role="tablist" aria-label="采购对账功能">
+        <button class="procurement-tab is-active" type="button" data-procurement-tab="upload" role="tab" aria-selected="true">对账上传</button>
+        <button class="procurement-tab" type="button" data-procurement-tab="stores" role="tab" aria-selected="false">新增门店维护</button>
+      </div>
+      <div data-procurement-upload-panel>
+      <div data-procurement-fields hidden>
+        <label>起始日期<input data-procurement-start type="date" required /></label>
+        <label>结束日期<input data-procurement-end type="date" required /></label>
+      </div>
+
+      <label class="file-picker">
+        <input id="fileInput" type="file" multiple accept=".xlsx,.xls" aria-label="选择多个文件" aria-describedby="fileHint" />
+        <strong><span class="portal-icon icon-add" aria-hidden="true"></span>选择多个文件</strong>
+        <span id="fileHint">支持 Excel (.xlsx / .xls)</span>
+      </label>
+
+      <ul class="file-list" id="fileList" aria-live="polite"></ul>
+      <div data-procurement-audit hidden>
+        <span data-procurement-status role="status" aria-live="polite">正在计算采购差异...</span>
+        <section class="procurement-owner-report" data-procurement-owner-report hidden aria-label="采购负责人对账提醒">
+          <h3>计算结果与差异提醒</h3>
+          <div class="procurement-owner-counts" data-procurement-owner-counts></div>
+          <div data-procurement-owner-issues></div>
+        </section>
+        <div class="procurement-review-step">
+          <h3>下载表格并逐店核查</h3>
+          <div class="audit-actions">
+            <a data-procurement-preview target="_blank" rel="noreferrer" hidden>预览对账表格</a>
+            <a data-procurement-summary rel="noreferrer" download>下载对账表格</a>
+            <a data-procurement-receipts rel="noreferrer" download hidden>下载回执明细</a>
+          </div>
+          <p class="procurement-review-hint" data-procurement-review-hint hidden></p>
+          <button data-procurement-approve type="button" disabled>确认无误，创建并推送待办</button>
+        </div>
+        <span data-procurement-push aria-live="polite"></span>
+      </div>
+      <button class="send-btn" id="sendFiles" type="button" disabled>提交表格并计算差异</button>
+      </div>
+      <section class="store-maintenance" data-procurement-maintenance hidden aria-label="新增门店维护">
+        <form class="store-form" data-store-form>
+          <input type="hidden" data-store-id />
+          <label>门店名称（必填）<input data-store-name required maxlength="120" placeholder="例如：示例甲店（示范门店）" /></label>
+          <label>对账表门店名（与上传表一致，可为空）<input data-store-reconciliation-name maxlength="120" placeholder="例如：示例甲店-佛山万象天地" /></label>
+          <label>所属区域（必填）<select data-store-region required><option value="">请选择区域</option></select></label>
+          <label>钉钉 UserId<input data-store-user-id required maxlength="128" placeholder="用于创建待办" /></label>
+          <label>钉钉手机号（可选）<input data-store-mobile inputmode="tel" maxlength="32" /></label>
+          <div class="store-form-actions"><button class="send-btn" type="submit" data-store-save>新增门店</button><button class="store-cancel" type="button" data-store-cancel hidden>取消编辑</button></div>
+        </form>
+        <div class="store-maintenance-toolbar"><input data-store-search type="search" placeholder="搜索门店或 UserId" /><label><input data-store-show-inactive type="checkbox" />显示已停用</label></div>
+        <div class="store-list" data-store-list aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

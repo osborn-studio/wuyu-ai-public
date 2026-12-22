@@ -1,26 +1,68 @@
 # 物语 · 应用源码
 
-物语把餐饮门店的采购对账、顾客点评分析和薪酬报表处理放在一个工作台里。考试工作台单独提供学习、出题、考试和成绩管理功能。
+物语是面向餐饮门店的运营工作台，集中处理采购对账、点评分析和薪酬报表，并提供智能问答。考试工作台是另一个独立应用，用于出题、考试和成绩管理。
 
-本仓库提供独立的脱敏源码快照，适合阅读实现和使用自行构造的样例做开发。仓库中没有生产数据、账户目录、业务表格、运行凭据或部署环境。
+本仓库是脱敏源码快照，不含生产数据、业务表格、运行凭据和部署环境。
 
-## 从哪里开始读
+## 功能
 
-| 模块 | 源码入口 | 主要职责 |
+| 模块 | 能做什么 | 源码 |
 | --- | --- | --- |
-| 工作台 | [后端入口](chat-main/app/main.py) · [页面](chat-main/public) | 请求路由、工作台与移动端交互 |
-| 采购 | [采购模块](chat-main/app/procurement) | 解析、核对采购记录，处理回执与提醒 |
-| 点评 | [点评模块](chat-main/app/reviews) | 解析点评、汇总分析结果、生成报表 |
-| 薪酬 | [报表模块](chat-main/app/payroll) | 合并表格、核对字段、拆分结果 |
-| 考试 | [前端](gbrain-exam-workspace-main/src) · [服务端](gbrain-exam-workspace-main/server) | 管理题库、考试和权限 |
+| 采购对账 | 核对送货与应付明细，生成差异表，创建钉钉待办并同步回执 | [procurement](chat-main/app/procurement) |
+| 点评分析 | 生成星级报表，在后台做语义分析 | [reviews](chat-main/app/reviews) |
+| 薪酬报表 | 合并花名册与考勤，核验总表，按部门拆分 | [payroll](chat-main/app/payroll) |
+| 智能问答 | 转发到 Hermes 模型接口，流式返回回答 | [main.py](chat-main/app/main.py) |
+| 考试工作台 | 管理题库、考试、成绩和权限，支持 AI 出题 | [gbrain-exam-workspace-main](gbrain-exam-workspace-main) |
 
-## 本地开发边界
+## 技术栈
 
-- Python 项目要求 Python 3.10 或以上。依赖见 [requirements.txt](chat-main/requirements.txt)。考试工作台使用 TypeScript，Node.js 版本要求见 [package.json](gbrain-exam-workspace-main/package.json)。
-- 门店、供应商和区域名称已经通用化。采购模块的[三个配置样例](chat-main/app/procurement/config)只包含空结构。需要时复制到同一目录，去掉文件名中的 `.example`，填入自行构造的测试值。实际配置文件已列入忽略清单。
-- 对接钉钉时，需要自行配置企业标识、接收人和应用凭据。工作台页面从名为 `dingtalk-corp-id` 的 HTML meta 标签读取企业标识。应用密钥只在服务端配置。
-- 本版本未提供报表工作簿、媒体文件、模型资源和内部运行脚本。依赖这些资源的模块需要补充适配的本地文件后再验证。请使用独立的测试环境，避免连接真实业务群或发送待办。
+- 物语工作台：Python 3.10+、FastAPI、pandas、openpyxl、静态页面
+- 考试工作台：Node.js 22.18+、TypeScript、React、Express、SQLite
+
+## 本地启动
+
+### 物语工作台
+
+    cd chat-main
+    python -m venv .venv
+    source .venv/bin/activate    # Windows：.venv\Scripts\activate
+    pip install -r requirements.txt
+    python local_wuyu.py
+
+默认地址：http://127.0.0.1:18651 。可用 `--port` 改端口，用 `--data-dir` 指定数据目录。
+
+首次启动会生成薪酬访问码，保存在数据目录的 `config/payroll-access-code.txt`。
+
+### 考试工作台
+
+    cd gbrain-exam-workspace-main
+    npm ci
+    npm run dev
+
+构建用 `npm run build`，启动服务端用 `npm start`。
+
+## 配置
+
+凭据只放在服务端环境变量或本地配置中，不要提交到仓库。
+
+| 用途 | 配置项 |
+| --- | --- |
+| 智能问答 | `HERMES_API_URL`、`HERMES_API_KEY`、`HERMES_MODEL` |
+| 薪酬模型 | `PAYROLL_MODEL_BASE_URL`、`PAYROLL_MODEL_API_KEY`、`PAYROLL_MODEL` |
+| 表格处理 | `PAYROLL_SOFFICE`，填 LibreOffice 的 soffice 路径；本地启动器默认使用 Windows 路径 |
+| 采购推送 | `DINGTALK_PUSH_ENABLED`，默认关闭，只演练不发送 |
+| 考试钉钉登录 | `DINGTALK_CORP_ID` 及钉钉应用凭据 |
+| AI 出题 | `CODEX_BIN`、`CODEX_HOME`、`GBRAIN_MCP_SERVER` |
+
+采购模块的门店配置样例在 [config](chat-main/app/procurement/config)。复制后去掉文件名中的 `.example`，再填入自行构造的测试值。
+
+## 已知限制
+
+- 仓库未提供星级报表模板、分析资源和工资母版，相关功能需要自行补齐文件。
+- 仓库未包含 `tests/` 和 `scripts/`，`npm test`、`npm run check:integrations` 暂时无法使用。
+- 点评队列、薪酬任务和问答限流按单进程设计，不要直接开启多个工作进程。
+- 请在独立测试环境运行，不要连接真实业务群或发送真实待办。
 
 ## 第三方组件
 
-[DOMPurify](chat-main/public/vendor/dompurify)、[Lucide](chat-main/public/vendor/lucide) 和 [Marked](chat-main/public/vendor/marked) 的许可文件随对应组件保留。各组件适用各自的许可条款。
+[DOMPurify](chat-main/public/vendor/dompurify)、[Lucide](chat-main/public/vendor/lucide) 和 [Marked](chat-main/public/vendor/marked) 适用各自的许可条款，许可文件随组件保留。
